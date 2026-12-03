@@ -4,11 +4,11 @@
 ##########################################################################
 ##########################################################################
 ##########################################################################
-                     api_no="18"             #เลขเส้นที่จะยิง 1-18 (ตามชื่อไฟล์ใน api/) → ชื่อ API/แท็บชีท ตั้งให้อัตโนมัติ
-                                            #เส้น 12 14 16 18 จะเตรียม transaction_id ใหม่ให้อัตโนมัติ
+                     api_no="21"             #เลขเส้นที่จะยิง 1-30 (ตามชื่อไฟล์ใน api/) → ชื่อ API/แท็บชีท ตั้งให้อัตโนมัติ
+                                            #เส้น 12 14 16 18 22 24 28 30 จะเตรียม transaction_id ใหม่ให้อัตโนมัติ
                      google_sheet="https://docs.google.com/spreadsheets/d/1OZVgGMhFITG1grGjjXuo9csjmTryWdIAxqMzSOhAgXo/edit?usp=sharing"
-                     id="99"                 #เปลี่ยน id ทุกครั้งที่ยิง
-                     user="2";              #จำนวนผู้ใช้งาน
+                     id="999"                 #เปลี่ยน id ทุกครั้งที่ยิง
+                     user="5";              #จำนวนผู้ใช้งาน
                      duration="1";          #วินาที
                      scenario="1"           #scenario="1" ยิงเเบบกำหนด request (duration ได้แค่ 1 วินาที)
                      cid="1"                #scenario="2" ยิงเเบบกำหนด VUs  (กำหนดว่า user x คน ใช้ระบบ x วินาที)
@@ -42,7 +42,19 @@ case "$api_no" in
     16) API="createEstampTransactionAfterB2C" ;;
     17) API="validateB2C" ;;
     18) API="sendEmailB2C" ;;
-    *)  echo "❌ Invalid api_no: $api_no (ต้องเป็น 1-18)"; exit 1 ;;
+    19) API="templateGroupDetailB2C" ;;
+    20) API="validateGroupFormB2C" ;;
+    21) API="createGroupDocumentB2C" ;;
+    22) API="createEstampAfterGroupB2C" ;;
+    23) API="validateB2CAfterGroup" ;;
+    24) API="sendEmailGroupB2C" ;;
+    25) API="templateGroupDetailB2B" ;;
+    26) API="validateGroupFormB2B" ;;
+    27) API="createGroupDocumentB2B" ;;
+    28) API="createEstampAfterGroupB2B" ;;
+    29) API="validateB2BAfterGroup" ;;
+    30) API="sendEmailGroupB2B" ;;
+    *)  echo "❌ Invalid api_no: $api_no (ต้องเป็น 1-30)"; exit 1 ;;
 esac
 echo "🎯 API $api_no: $API"
 
@@ -57,7 +69,7 @@ if [ "$status" = "normal" ]; then
     # เตรียม transaction_id ใหม่ (เฉพาะเส้นที่ต้องใช้) ไม่นับรวมใน report
     rm -f file/transaction_id.json   # ลบของเก่าทุกครั้ง กันใช้ id ที่หมดอายุ
     case "$api_no" in
-        12|14|16|18)
+        12|14|16|18|22|24|28|30)
             echo "🔑 Preparing transaction_id for API $api_no...."
             k6 run --quiet --env api_no="$api_no" config/getTransactionId.js
             if [ ! -f "file/transaction_id.json" ]; then

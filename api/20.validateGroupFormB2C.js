@@ -80,7 +80,7 @@ const payload = JSON.stringify({
   ],
 }); // สร้าง body ครั้งเดียวตอนโหลดไฟล์ ทุก request ใช้ร่วมกัน
 
-export function validateGroupFormB2B() {
+export function validateGroupFormB2C() {
   const url = `${domain}/api/v1/form/validate/b2b`;
   const headers = {
     'Accept': 'application/json, text/plain, */*',
