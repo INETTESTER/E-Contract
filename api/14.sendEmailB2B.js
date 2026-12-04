@@ -13,6 +13,6 @@ export function sendEmailB2B(transactionId) {
     transactionId: transactionId,
   });
   const response = http.post(url, payload, { headers });
-  console.log(response.body);
+  // console.log(response.body);
   return response;
 }
